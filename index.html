@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancestral Futures: Your Journey to Freedom Dreaming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Avenir', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 60px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid #e94560;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #e94560;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #f4a261;
+            font-style: italic;
+        }
+
+        .mission-statement {
+            background: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* MODAL SYSTEM */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            margin: 5% auto;
+            padding: 30px;
+            border: 3px solid #e94560;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            border-bottom: 2px solid #e94560;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #e94560;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .lesson-part {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #f4a261;
+        }
+
+        .lesson-part h3 {
+            color: #f4a261;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .lesson-checkpoint {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #e94560;
+        }
+
+        .lesson-complete-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(15, 52, 96, 0.4);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lesson-complete-checkbox:hover {
+            background: rgba(15, 52, 96, 0.6);
+        }
+
+        .lesson-complete-checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .lesson-complete-checkbox label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* RESOURCE LIBRARY PORTAL */
+        .resource-portal {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 500;
+        }
+
+        .portal-button {
+            background: linear-gradient(135deg, #e94560 0%, #f4a261 100%);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px 0 0 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1em;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            box-shadow: -3px 3px 10px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+        }
+
+        .portal-button:hover {
+            transform: translateX(-5px);
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.7);
+        }
+
+        .portal-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            border-left: 3px solid #e94560;
+            padding: 30px;
+            overflow-y: auto;
+            transition: right 0.3s;
+            z-index: 999;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+        }
+
+        .portal-panel.open {
+            right: 0;
+        }
+
+        .close-portal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            color: #e94560;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .lesson-card {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .lesson-card:hover {
+            border-color: #f4a261;
+            transform: translateX(-5px);
+        }
+
+        .lesson-card.completed {
+            border-color: #2ed573;
+        }
+
+        .lesson-card h4 {
+            color: #f4a261;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .lesson-card .lesson-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .lesson-status.not-started {
+            background: rgba(128, 128, 128, 0.3);
+            color: #999;
+        }
+
+        .lesson-status.complete {
+            background: rgba(46, 213, 115, 0.3);
+            color: #2ed573;
+        }
+
+        .path-selector {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .path-card {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(15, 52, 96, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .path-card:hover {
+            border-color: #f4a261;
+            transform: translateY(-5px);
+        }
+
+        .path-card.selected {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.2);
+        }
+
+        .path-card h3 {
+            font-weight: 600;
+        }
+
+        .phase-container {
+            margin: 30px 0;
+        }
+
+        .phase {
+            background: rgba(15, 52, 96, 0.4);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid #0f3460;
+        }
+
+        .phase-header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .phase-header:hover {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        }
+
+        .phase-header h2 {
+            color: #f4a261;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .phase-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .status-not-started {
+            background: rgba(128, 128, 128, 0.3);
+            color: #999;
+        }
+
+        .status-in-progress {
+            background: rgba(244, 162, 97, 0.3);
+            color: #f4a261;
+        }
+
+        .status-complete {
+            background: rgba(46, 213, 115, 0.3);
+            color: #2ed573;
+        }
+
+        .phase-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .phase.expanded .phase-content {
+            max-height: 5000px;
+            padding: 20px;
+        }
+
+        .phase.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .expand-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s;
+        }
+
+        .step {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #f4a261;
+        }
+
+        .step h3 {
+            color: #e94560;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .checkpoint {
+            background: rgba(233, 69, 96, 0.1);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 2px solid #e94560;
+        }
+
+        .checkpoint h4 {
+            color: #e94560;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .research-pause {
+            background: rgba(244, 162, 97, 0.2);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px dashed #f4a261;
+        }
+
+        .research-pause h4 {
+            color: #f4a261;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .embedded-lesson {
+            background: rgba(244, 162, 97, 0.15);
+            border: 3px solid #f4a261;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .embedded-lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f4a261;
+        }
+
+        .embedded-lesson-header h3 {
+            color: #f4a261;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #e94560;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d63851;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #f4a261;
+            color: #1a1a2e;
+        }
+
+        .btn-secondary:hover {
+            background: #e59451;
+            transform: translateY(-2px);
+        }
+
+        .btn-complete {
+            background: #2ed573;
+            color: white;
+        }
+
+        .btn-complete:hover {
+            background: #26c363;
+        }
+
+        .progress-tracker {
+            position: sticky;
+            top: 20px;
+            background: rgba(15, 52, 96, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e94560;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: rgba(22, 33, 62, 0.6);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560 0%, #f4a261 100%);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .resource-list {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .resource-list ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .resource-list li {
+            margin: 5px 0;
+            color: #f4a261;
+        }
+
+        .warning-box {
+            background: rgba(255, 69, 0, 0.2);
+            border: 2px solid #ff4500;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .warning-box h4 {
+            color: #ff4500;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .celebration {
+            background: linear-gradient(135deg, rgba(46, 213, 115, 0.2) 0%, rgba(244, 162, 97, 0.2) 100%);
+            border: 2px solid #2ed573;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .celebration h3 {
+            color: #2ed573;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .notes-section {
+            background: rgba(22, 33, 62, 0.6);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .notes-section .prompt-text {
+            color: #f4a261;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: rgba(15, 52, 96, 0.4);
+            border-radius: 5px;
+            font-size: 0.95em;
+            white-space: pre-line;
+        }
+
+        .notes-section textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 10px;
+            background: rgba(15, 52, 96, 0.4);
+            border: 1px solid #0f3460;
+            border-radius: 5px;
+            color: #e8e8e8;
+            font-family: inherit;
+            resize: vertical;
+            font-size: 1em;
+        }
+
+        .differentiation-paths {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .diff-path {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(15, 52, 96, 0.4);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .diff-path:hover {
+            border-color: #f4a261;
+        }
+
+        .diff-path.selected {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.2);
+        }
+
+        .diff-path h4 {
+            color: #f4a261;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(233, 69, 96, 0.3);
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        footer a {
+            color: #f4a261;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .path-selector {
+                flex-direction: column;
+            }
+
+            .phase-header h2 {
+                font-size: 1.2em;
+            }
+
+            .portal-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .resource-portal {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ancestral Futures & Freedom Dreaming</h1>
+            <p class="tagline">Your Journey to Creating a Liberated World</p>
+        </header>
+
+        <div class="mission-statement">
+            <h2 style="color: #e94560; margin-bottom: 15px;">Your Mission</h2>
+            <p><strong>Imagine a future where your people are safe, happy, and powerful.</strong></p>
+            <p style="margin-top: 10px;">You are going to create a story about this future—a <em>Freedom Dream</em>. This is the bold act of imagining a world where systems of oppression have been dismantled (or never existed). Your culture isn't just preserved—it's the advanced technology solving tomorrow's problems.</p>
+            <p style="margin-top: 10px; font-style: italic;">If you can't imagine it, you can't build it.</p>
+        </div>
+
+        <div class="progress-tracker">
+            <h3 style="color: #e94560; margin-bottom: 10px;">Your Progress</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;">0%</div>
+            </div>
+            <p style="margin-top: 10px; text-align: center;">
+                <span id="completedPhases">0</span> of 11 phases complete
+            </p>
+        </div>
+
+        <div class="path-selector">
+            <div class="path-card" id="analogPath" onclick="selectPath('analog')">
+                <h3 style="color: #f4a261;">The Analog Path</h3>
+                <p>Pen, paper, watercolors, and your own headspace. Traditional art supplies and writing tools.</p>
+            </div>
+            <div class="path-card" id="digitalPath" onclick="selectPath('digital')">
+                <h3 style="color: #f4a261;">The Digital Path</h3>
+                <p>Typing, digital painting, or using AI as a brainstorming partner. You are the Director.</p>
+                <p style="margin-top: 10px; font-size: 0.9em; color: #f4a261;"><em>Requires completing Lesson A first</em></p>
+            </div>
+        </div>
+
+        <div class="phase-container">
+            <!-- PHASE 1 -->
+            <div class="phase" id="phase1">
+                <div class="phase-header" onclick="togglePhase('phase1')">
+                    <h2>Phase 1: The Foundation - Understanding Freedom Dreaming</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase1Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="step">
+                        <h3>Watch & Discuss: Black Panther (Wakanda)</h3>
+                        <p><strong>What to notice:</strong> Wakanda isn't just a cool city. What's MISSING from this picture that we usually see in history books? (Answer: Colonization)</p>
+                        <p style="margin-top: 10px;"><strong>Key Concept:</strong> This is <em>Afrofuturism</em>—imagining a reality where Africans were able to thrive without the oppression of colonizers. It's a vision of uninhibited Black genius and resource control.</p>
+                    </div>
+
+                    <div class="step">
+                        <h3>Expand: Indigenous Futurism</h3>
+                        <p>Look at art by Solomon Enos (Polyfantastica) and Nation of Hawaii futurist concepts.</p>
+                        <p style="margin-top: 10px;"><strong>Discussion Question:</strong> How does this look 'Hawaiian' but also 'Future'? (Look for: Tapa patterns on space suits, lo'i in space, etc.)</p>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Ancestral Scan</h4>
+                        <p>Think of your own family history. List <strong>3 things</strong> (a tool, a food, a value) that you want to see on a spaceship in the year 3000.</p>
+                        <div class="notes-section">
+                            <div class="prompt-text">Write your 3 items here:
+
+1. Tool: 
+2. Food: 
+3. Value:</div>
+                            <textarea id="phase1Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase1')">Mark Phase 1 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase1')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="phase" id="phase2">
+                <div class="phase-header" onclick="togglePhase('phase2')">
+                    <h2>Phase 2: The Fork in the Road - Choose Your Research Path</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase2Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="research-pause">
+                        <h4>RESEARCH PAUSE - Differentiation Point</h4>
+                        <p><strong>Choose the path that matches YOUR readiness:</strong></p>
+                    </div>
+
+                    <div class="differentiation-paths">
+                        <div class="diff-path" onclick="selectDiffPath('pathA')">
+                            <h4>Path A: Deep Knowledge</h4>
+                            <p><strong>You already have:</strong> Deep cultural knowledge and specific practices to project into the future.</p>
+                            <p style="margin-top: 10px;"><em>Example: You know specific Ilocano planting techniques or Irish healing songs.</em></p>
+                        </div>
+
+                        <div class="diff-path" onclick="selectDiffPath('pathB')">
+                            <h4>Path B: The Excavation</h4>
+                            <p><strong>You need to:</strong> Dig beneath broad labels (Asian, White, Pacific Islander) to find specific roots.</p>
+                            <p style="margin-top: 10px;"><em>Example: Moving from "Asian" to specifically "Ilocano" or "Irish".</em></p>
+                        </div>
+
+                        <div class="diff-path" onclick="selectDiffPath('pathC')">
+                            <h4>Path C: Healing Wounds</h4>
+                            <p><strong>You want to:</strong> Research ancestral traditions that existed before/outside colonization.</p>
+                            <p style="margin-top: 10px;"><em>Example: Finding pre-colonial healing practices or governance systems.</em></p>
+                        </div>
+                    </div>
+
+                    <!-- EMBEDDED LESSON E -->
+                    <div class="embedded-lesson" id="lessonEContent" style="display: none;">
+                        <div class="embedded-lesson-header">
+                            <h3>Lesson E: The Excavation</h3>
+                            <span style="color: #f4a261; font-weight: 600;">Required for Path B</span>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 1: The Drill Down Strategy (10 mins)</h3>
+                            <p><strong>DO NOT search for the broad label. Search for the specific location or practice.</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li><strong>The Trap:</strong> Searching "Hawaiian Legends" → Result: Generic Tiki stories or Disney</li>
+                                <li><strong>The Fix:</strong> "Legends of Manoa Valley" (Level 2) or "The story of the Naha Stone" (Level 3)</li>
+                            </ul>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 2: Trusted Databases (5 mins)</h3>
+                            <div class="resource-list">
+                                <p><strong>Use these trusted sources:</strong></p>
+                                <ul>
+                                    <li>Ulukau.org (Hawaiian cultural resources)</li>
+                                    <li>Huapala.org (Hawaiian music and lyrics)</li>
+                                    <li>Papakilo Database (Hawaiian historical documents)</li>
+                                    <li>Your local cultural center or historical society</li>
+                                    <li>University archives (digitized collections)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 3: The Treasure Hunt (30 mins)</h3>
+                            <p><strong>Your Task:</strong> Find ONE specific tool, chant, or historical figure that is NOT on the first page of Google results.</p>
+                            <div class="lesson-checkpoint">
+                                <p><strong>The Litmus Test:</strong> "If you can find your cultural element in a cartoon or a resort brochure, dig deeper. We want the knowledge that kept your ancestors alive, not the stuff sold to tourists."</p>
+                            </div>
+                            <div class="notes-section">
+                                <div class="prompt-text">Document your research:
+
+What I searched for:
+Where I found it:
+Specific cultural element I discovered:
+Source credibility check:</div>
+                                <textarea id="lessonENotes"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="lesson-complete-checkbox">
+                            <input type="checkbox" id="lessonEComplete" onchange="markLessonComplete('lessonE')">
+                            <label for="lessonEComplete">I have completed Lesson E: The Excavation</label>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-secondary" onclick="toggleEmbeddedLesson('lessonEContent')" id="lessonEToggle" style="display: none;">Open Lesson E: The Excavation</button>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Cultural Root Identification</h4>
+                        <p>Identify <strong>ONE specific cultural practice</strong> to focus on. Write down:</p>
+                        <div class="notes-section">
+                            <div class="prompt-text">My Cultural Practice:
+
+Specific Name: 
+Cultural Origin (be specific - not just 'Asian' but 'Ilocano'): 
+What was it used for?:
+Why was it important to your people?:
+Where did you find this information?:</div>
+                            <textarea id="phase2Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase2')">Mark Phase 2 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase2')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div class="phase" id="phase3">
+                <div class="phase-header" onclick="togglePhase('phase3')">
+                    <h2>Phase 3: The Diagnosis - Name The Wall</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase3Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="warning-box">
+                        <h4>Critical Guardrail: Peace vs. Justice</h4>
+                        <p><strong>The Trap:</strong> A world where everyone gets along, but the land was never returned or the wealth was never redistributed. This makes the privileged MORE privileged.</p>
+                        <p style="margin-top: 10px;"><strong>The Correction:</strong> You must identify the specific JUSTICE (the repair, the return, the structural change) that created the peace in your story.</p>
+                        <p style="margin-top: 10px;"><em>"Negative peace is the absence of tension. Positive peace is the presence of justice." - Dr. Martin Luther King Jr.</em></p>
+                    </div>
+
+                    <!-- EMBEDDED LESSON G -->
+                    <div class="embedded-lesson">
+                        <div class="embedded-lesson-header">
+                            <h3>Lesson G: The Narrative Audit</h3>
+                            <span style="color: #f4a261; font-weight: 600;">Required for Phase 3</span>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 1: The Standard Narrative (10 mins)</h3>
+                            <p><strong>Activity:</strong> Look at a standard textbook or AI-generated summary about your topic.</p>
+                            <p style="margin-top: 10px;"><strong>The Critique:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Who is the hero in this text?</li>
+                                <li>Who is missing?</li>
+                                <li>Does this text assume that 'modern' equals 'Western'?</li>
+                            </ul>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 2: The Colonial Matrix of Power (15 mins)</h3>
+                            <p><strong>Concept:</strong> Colonial power isn't just about who is King or President. It's a Matrix that controls four things:</p>
+                            <div class="resource-list">
+                                <ol style="margin-left: 20px; margin-top: 10px;">
+                                    <li><strong>Control of Economy:</strong> Who owns the land and labor? (e.g., Capitalism, Slavery)</li>
+                                    <li><strong>Control of Authority:</strong> Who makes the laws and runs the army?</li>
+                                    <li><strong>Control of Gender/Sexuality:</strong> Who defines what a "family" looks like? (e.g., imposing nuclear family over village)</li>
+                                    <li><strong>Control of Knowledge:</strong> Whose science is "real" and whose is "myth"?</li>
+                                </ol>
+                            </div>
+                            <p style="margin-top: 15px;"><strong>Your Task:</strong> Which of these 4 controls is stopping your cultural practice?</p>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 3: The Mechanics Check (15 mins)</h3>
+                            <p><strong>Analyze for specific mechanisms of oppression:</strong></p>
+                            <div class="resource-list">
+                                <ul>
+                                    <li><strong>Tokenism:</strong> Including one diverse character just to look good, without real power or depth</li>
+                                    <li><strong>Stereotyping:</strong> Reducing complex groups to simple labels ("peaceful savage," "violent rebel")</li>
+                                    <li><strong>Blaming the Victim:</strong> Suggesting oppressed groups caused their own suffering by being "lazy" or "backward"</li>
+                                    <li><strong>Horizontal Hostility:</strong> Forcing oppressed groups to fight each other for scraps</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 4: The Redline (10 mins)</h3>
+                            <p><strong>Take a red pen (or highlight tool) to your text:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Cross out words like "primitive," "discovery," or "undeveloped"</li>
+                                <li>Circle instances where resource extraction is framed as "progress"</li>
+                                <li>Identify one of the "Mechanisms" from Part 3 in the text</li>
+                            </ul>
+                            <div class="notes-section">
+                                <div class="prompt-text">Document your audit:
+
+Text analyzed:
+Who is centered as 'hero'?:
+Which Control applies?:
+Mechanisms found (tokenism, stereotyping, etc.):
+Words/phrases that need redlining:</div>
+                                <textarea id="lessonGNotes"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="lesson-complete-checkbox">
+                            <input type="checkbox" id="lessonGComplete" onchange="markLessonComplete('lessonG')">
+                            <label for="lessonGComplete">I have completed Lesson G: The Narrative Audit</label>
+                        </div>
+                    </div>
+
+                    <div class="research-pause">
+                        <h4>RESEARCH PAUSE: Find Your Programmatic Precedent</h4>
+                        <p>You are NOT the first person to fight this wall. Find <strong>ONE real-world movement</strong> that challenged the same "Brick" you identified.</p>
+                        <div class="resource-list">
+                            <p style="margin-bottom: 10px;"><strong>Examples to research:</strong></p>
+                            <ul>
+                                <li>Zapatistas (Mexico - Indigenous autonomy)</li>
+                                <li>ALBA (Bolivarian Alliance - alternative to neoliberalism)</li>
+                                <li>Standing Rock (Land defense)</li>
+                                <li>Black Panther Party (Community defense & services)</li>
+                                <li>Other Indigenous autonomy movements</li>
+                            </ul>
+                        </div>
+                        <p style="margin-top: 15px;"><strong>Research Goal:</strong> How did they fight back? What STRATEGY did they use? You will use a version of this strategy in your story.</p>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: The Diagnosis is Complete</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">Complete The Diagnosis:
+
+THE WALL (Choose one):
+☐ Bad Law (Institutional Power)
+☐ Myth of Scarcity 
+☐ Social Hierarchy (gender/class/race rules)
+
+Which of the 4 Controls applies?:
+
+Specific mechanism of oppression (tokenism, stereotyping, etc.):
+
+THE PROGRAMMATIC PRECEDENT:
+Movement Name:
+Their Strategy:
+How this applies to my story:
+
+THE PIVOT:
+How has my future world dismantled this specific hierarchy?:</div>
+                            <textarea id="phase3Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase3')">Mark Phase 3 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase3')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="phase" id="phase4">
+                <div class="phase-header" onclick="togglePhase('phase4')">
+                    <h2>Phase 4: The Avatar - Visualizing Your Character</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase4Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="step">
+                        <h3>The Concept: Design Your Protagonist</h3>
+                        <p><strong>Your character should embody:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Specific ancestry (not generic labels)</li>
+                            <li>A meaningful name</li>
+                            <li>A role in their community</li>
+                            <li>ONE ancient tool that is now high-tech</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h3>The Upgrade: Ancestral Technology to Future Tech</h3>
+                        <p><strong>Examples:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Today: Drums for music → Future: Drums create sound waves that stop fights without hurting anyone</li>
+                            <li>Today: Taro farming in mud → Future: Taro farmed in vertical terraced skyscrapers to clean city rain</li>
+                            <li>Today: Navigation by stars → Future: Bio-luminescent star maps on skin that sync with ancestral cloud</li>
+                        </ul>
+                    </div>
+
+                    <div class="warning-box" id="aiPromptWarning" style="display: none;">
+                        <h4>For AI Users: Decolonizing Your Prompts</h4>
+                        <p><strong>Rule 1:</strong> Don't Ask, Tell. Don't say "make it Hawaiian"—describe the SPECIFIC objects.</p>
+                        <p style="margin-top: 10px;"><strong>Rule 2:</strong> Force the medium. Add "Oil painting," "Cinematic lighting," "Woven texture" to avoid the video game look.</p>
+                        <p style="margin-top: 10px;"><strong>Rule 3:</strong> AI lies about history. Never trust it for names or legends. Check with elders or library.</p>
+                        <p style="margin-top: 10px;"><strong>Rule 4:</strong> The first result is NEVER the final result. Refine at least 3 times.</p>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Avatar Profile Complete</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">Avatar Profile:
+
+NAME:
+
+SPECIFIC ANCESTRY (not 'Asian' but 'Hakka Chinese' for example):
+
+ROLE IN COMMUNITY:
+
+ANCIENT TOOL THEY CARRY:
+- What it was used for traditionally:
+- How it works in the future:
+
+PHYSICAL DESCRIPTION (specific cultural details):
+
+OUTPUT:
+☐ Hand-drawn sketch complete
+☐ AI image generated and refined (min. 3 iterations)
+☐ Image saved/printed</div>
+                            <textarea id="phase4Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase4')">Mark Phase 4 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase4')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div class="phase" id="phase5">
+                <div class="phase-header" onclick="togglePhase('phase5')">
+                    <h2>Phase 5: The World - Visualizing Your Setting</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase5Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="step">
+                        <h3>Location Selection</h3>
+                        <p>Choose a <strong>specific real-world location</strong> to transform (e.g., Manoa Valley, Lisbon, Manila, Belfast).</p>
+                        <p style="margin-top: 10px;"><strong>Challenge:</strong> Move beyond "shiny metal cities." Ask yourself: "How does the LAND itself look different in this future?"</p>
+                    </div>
+
+                    <div class="step">
+                        <h3>The Sensory Check</h3>
+                        <p>A world feels REAL through sensory details:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Smell:</strong> What does this future smell like? (Salt air + coconut oil + solar panel ozone?)</li>
+                            <li><strong>Sound:</strong> What do you hear? (Chanting mixed with humming of bio-tech? Silence where cars used to be?)</li>
+                            <li><strong>Light:</strong> How is the place lit? (Bioluminescent plants? Reflected starlight? Solar ribbons?)</li>
+                        </ul>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: World Building Complete</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">World Profile:
+
+SPECIFIC LOCATION (real place transformed):
+
+WHAT CHANGED ABOUT THE LAND:
+- Environment:
+- Architecture:
+- How people move through space:
+
+SENSORY DETAILS:
+- Smell:
+- Sound:
+- Light:
+
+HOW THIS REFLECTS YOUR CULTURAL VALUES:
+
+OUTPUT:
+☐ Background sketch/painting complete
+☐ AI landscape generated and refined
+☐ Setting image saved/printed</div>
+                            <textarea id="phase5Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase5')">Mark Phase 5 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase5')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="phase" id="phase6">
+                <div class="phase-header" onclick="togglePhase('phase6')">
+                    <h2>Phase 6: The Opposition - Creating Conflict</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase6Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="step">
+                        <h3>Story Needs Friction</h3>
+                        <p>While your setting is a Freedom Dream, every story needs a problem. Your character's ancestral technology (from Phase 4) must be the KEY to solving it.</p>
+                    </div>
+
+                    <div class="step">
+                        <h3>Choose Your Conflict Type</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li><strong>The Rivalry:</strong> Two navigators disagree on the safest path through a solar storm</li>
+                                <li><strong>The Internal Crisis:</strong> Character's bio-link to Ancestral Cloud breaks, must decide alone</li>
+                                <li><strong>The Catastrophe:</strong> Natural disaster threatens the community</li>
+                                <li><strong>The Resistance:</strong> External force tries to take your resources—how do you defend autonomy without becoming oppressors?</li>
+                                <li><strong>The Uprising:</strong> Community uses the strategy from Phase 3 (Programmatic Precedent) to finally break the old system</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Opposition Defined</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">Conflict Profile:
+
+CONFLICT TYPE (choose from above):
+
+WHO/WHAT IS THE OBSTACLE:
+
+HOW IT CONNECTS TO THE WALL FROM PHASE 3:
+
+HOW YOUR CHARACTER'S ANCESTRAL TECH SOLVES IT:
+
+HOW IT USES THE STRATEGY FROM YOUR PROGRAMMATIC PRECEDENT:
+
+OUTPUT:
+☐ Villain card/image created
+☐ Conflict clearly connects to justice work from Phase 3</div>
+                            <textarea id="phase6Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase6')">Mark Phase 6 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase6')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 7 -->
+            <div class="phase" id="phase7">
+                <div class="phase-header" onclick="togglePhase('phase7')">
+                    <h2>Phase 7: The Arc - Plot Structure (Socratic Interview)</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase7Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="warning-box">
+                        <h4>Critical Constraint</h4>
+                        <p><strong>AI CANNOT write the plot for you.</strong> It can only interview you to help YOU figure out the plot.</p>
+                    </div>
+
+                    <!-- EMBEDDED LESSON F -->
+                    <div class="embedded-lesson">
+                        <div class="embedded-lesson-header">
+                            <h3>Lesson F: The Socratic Flip</h3>
+                            <span style="color: #f4a261; font-weight: 600;">Required for Phase 7</span>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 1: The "Hot Seat" Demo (10 mins)</h3>
+                            <p><strong>Concept:</strong> Instead of AI writing your plot, you'll be interviewed to discover your own plot structure.</p>
+                            <p style="margin-top: 10px;"><strong>Two Options:</strong></p>
+                            <ol style="margin-left: 20px; margin-top: 10px;">
+                                <li><strong>Partner Interview:</strong> Work with a classmate. One person asks questions while the other answers about their story.</li>
+                                <li><strong>AI Interview:</strong> Use AI as your interviewer (instructions below).</li>
+                            </ol>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 2: The Protocol (5 mins)</h3>
+                            <p><strong>If using AI, enter this exact prompt:</strong></p>
+                            <div class="lesson-checkpoint">
+                                <p style="font-family: monospace; background: rgba(15, 52, 96, 0.6); padding: 10px; border-radius: 5px; margin: 10px 0;">
+                                    "I have a character, a setting, and a villain. Please ask me ONE question at a time to help me figure out the beginning, middle, and end. Do not write the story yet. Just interview me."
+                                </p>
+                            </div>
+                            <p style="margin-top: 15px;"><strong>Key Rules:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>AI asks ONE question at a time</li>
+                                <li>You answer in your own words</li>
+                                <li>AI helps you clarify, not decide</li>
+                                <li>You are in control of the story</li>
+                            </ul>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 3: The Harvest (15 mins)</h3>
+                            <p><strong>After the interview:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Copy YOUR answers (not AI's questions) into the notes below</li>
+                                <li>Organize them into Beginning/Middle/End</li>
+                                <li>This becomes your plot outline</li>
+                            </ul>
+                            <div class="notes-section">
+                                <div class="prompt-text">Your Interview Answers:
+
+Key insights from the interview:
+
+Beginning plot points:
+
+Middle plot points:
+
+End plot points:</div>
+                                <textarea id="lessonFNotes"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="lesson-complete-checkbox">
+                            <input type="checkbox" id="lessonFComplete" onchange="markLessonComplete('lessonF')">
+                            <label for="lessonFComplete">I have completed Lesson F: The Socratic Flip</label>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <h3>Choose Your Story Rule</h3>
+                        <div class="resource-list">
+                            <ul>
+                                <li><strong>The Straight Dream:</strong> Personal conflict in an already-liberated world</li>
+                                <li><strong>The Flip:</strong> Story starts dystopian, reveals it was a utopia all along (perspective shift)</li>
+                                <li><strong>The Defense:</strong> Protecting autonomy from external threat</li>
+                                <li><strong>The Uprising:</strong> Active struggle using your Programmatic Precedent strategy</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Plot Outline Complete</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">Plot Outline:
+
+STORY RULE CHOSEN:
+
+BEGINNING:
+- What is the 'normal' for your character?
+- What kicks off the story?
+
+MIDDLE:
+- What obstacles appear?
+- How does conflict escalate?
+- What difficult choice must be made?
+
+END:
+- How is the problem solved using ancestral technology?
+- How does this embody the political strategy from Phase 3?
+- What is the new 'normal'?
+
+JUSTICE CHECK:
+- What specific repair/redistribution/structural change happened?
+- How is this more than just 'everyone getting along'?</div>
+                            <textarea id="phase7Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase7')">Mark Phase 7 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase7')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 8 -->
+            <div class="phase" id="phase8">
+                <div class="phase-header" onclick="togglePhase('phase8')">
+                    <h2>Phase 8: Mind Mapping - The Navigator's Map</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase8Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <!-- EMBEDDED LESSON B -->
+                    <div class="embedded-lesson">
+                        <div class="embedded-lesson-header">
+                            <h3>Lesson B: Mind Mapping</h3>
+                            <span style="color: #f4a261; font-weight: 600;">Required for Phase 8</span>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 1: The Concept - The Navigator (10 mins)</h3>
+                            <p><strong>Metaphor:</strong> "The Navigator (Hoʻokele)"</p>
+                            <p style="margin-top: 10px;">A navigator never leaves the dock without 'seeing the island' (the ending) in their mind first. They don't drift; they follow a mental map of stars and swells.</p>
+                            <p style="margin-top: 10px;"><strong>Your story needs that same map so you don't get lost in the middle of the ocean.</strong></p>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 2: Modeling (15 mins)</h3>
+                            <p><strong>Example: Mapping "Moana"</strong></p>
+                            <div class="resource-list">
+                                <ol style="margin-left: 20px; margin-top: 10px;">
+                                    <li><strong>Origin:</strong> Moana is the chief's daughter on Motunui, called by the ocean but forbidden to sail</li>
+                                    <li><strong>Entanglement:</strong> The island is dying; she must restore the heart of Te Fiti</li>
+                                    <li><strong>Journey:</strong> She finds Maui, learns to sail, faces Te Kā</li>
+                                    <li><strong>Transformation:</strong> Realizes Te Kā IS Te Fiti; restores the heart with compassion</li>
+                                    <li><strong>Resolution:</strong> Returns as a wayfinder; her people become voyagers again</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 3: The Task (20 mins)</h3>
+                            <p><strong>Create a Mind Map connecting your 5 key narrative beats:</strong></p>
+                            <div class="resource-list">
+                                <ol style="margin-left: 20px; margin-top: 10px;">
+                                    <li><strong>The Origin:</strong> Start/Normal world</li>
+                                    <li><strong>The Entanglement:</strong> The problem emerges</li>
+                                    <li><strong>The Journey:</strong> Rising action/struggle</li>
+                                    <li><strong>The Transformation:</strong> The climax/flip moment</li>
+                                    <li><strong>The Resolution:</strong> New normal</li>
+                                </ol>
+                            </div>
+                            <p style="margin-top: 15px;"><strong>Why:</strong> You need a "Map" to show the Elders/Validators in Phase 9.</p>
+                        </div>
+
+                        <div class="lesson-part">
+                            <h3>Part 4: The Glance Test (10 mins)</h3>
+                            <p><strong>Peer Review:</strong> Swap maps with a partner.</p>
+                            <div class="lesson-checkpoint">
+                                <p><strong>The Test:</strong> Partner looks for 60 seconds. If they cannot retell the story back to you, it's too complicated. Simplify.</p>
+                            </div>
+                        </div>
+
+                        <div class="lesson-complete-checkbox">
+                            <input type="checkbox" id="lessonBComplete" onchange="markLessonComplete('lessonB')">
+                            <label for="lessonBComplete">I have completed Lesson B: Mind Mapping</label>
+                        </div>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Mind Map Created</h4>
+                        <p><strong>Create a visual mind map connecting your 5 narrative beats.</strong></p>
+                        <div class="notes-section">
+                            <div class="prompt-text">Mind Map Text Version (also create visual version):
+
+1. ORIGIN (Start/Normal):
+
+2. ENTANGLEMENT (Problem):
+
+3. JOURNEY (Rising Action):
+
+4. TRANSFORMATION (Climax/Flip):
+
+5. RESOLUTION (New Normal):
+
+☐ Visual mind map created (hand-drawn or digital)
+☐ Map connects all 5 nodes clearly
+☐ Map passed the Glance Test with a partner</div>
+                            <textarea id="phase8Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase8')">Mark Phase 8 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase8')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 9 -->
+            <div class="phase" id="phase9">
+                <div class="phase-header" onclick="togglePhase('phase9')">
+                    <h2>Phase 9: The Ancestral Check - Validation</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase9Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="warning-box">
+                        <h4>Cultural Integrity Protocol</h4>
+                        <p><strong>We do an elder check before this hits the streets.</strong></p>
+                        <p style="margin-top: 10px;">This is non-negotiable. Your work must be validated by someone who can speak to the cultural accuracy and respect of your vision.</p>
+                    </div>
+
+                    <div class="step">
+                        <h3>Prerequisites</h3>
+                        <p>You must have ready:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Character Image (Phase 4)</li>
+                            <li>Mind Map (Phase 8)</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h3>Validation Options</h3>
+                        <p><strong>Option A: Elder Access</strong></p>
+                        <p style="margin-left: 20px;">Present your Map and Image to a family member, cultural practitioner, or teacher from your community.</p>
+                        <p style="margin-left: 20px; margin-top: 10px;"><strong>The Question:</strong> "Does this use of [Legend/Practice] feel respectful to you? Is there anything I should change?"</p>
+                        
+                        <p style="margin-top: 15px;"><strong>Option B: Resource Audit</strong></p>
+                        <p style="margin-left: 20px;">Find a "Paper Elder"—a trusted academic source, cultural organization's published materials, or documented oral history—to verify that your plot points align with cultural values.</p>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Validation Complete</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">Validation Documentation:
+
+VALIDATOR INFORMATION:
+Name (or Source Name):
+Relationship/Credentials:
+Date of Validation:
+
+VALIDATION METHOD:
+☐ Elder Access (in-person conversation)
+☐ Resource Audit (documented source)
+
+FEEDBACK RECEIVED:
+
+CHANGES MADE BASED ON FEEDBACK:
+
+FINAL APPROVAL:
+☐ Validator confirmed cultural respect
+☐ Any concerns addressed
+☐ Ready to proceed to drafting</div>
+                            <textarea id="phase9Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase9')">Mark Phase 9 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase9')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 10 -->
+            <div class="phase" id="phase10">
+                <div class="phase-header" onclick="togglePhase('phase10')">
+                    <h2>Phase 10: The Output - Drafting Your Story</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase10Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="step">
+                        <h3>Deep Work Conditions</h3>
+                        <p><strong>Remember:</strong> The goal is Pure Expression, not technical execution. Focus on the IDEA and your ability to transmit it clearly.</p>
+                        <p style="margin-top: 10px;"><em>Don't let grammar or drawing skills block your vision. That's what the tools are for.</em></p>
+                    </div>
+
+                    <div class="step">
+                        <h3>Tool Selection</h3>
+                        <p><strong>Analog Writers:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Write by hand or type without AI assistance</li>
+                            <li>Focus on sensory details</li>
+                            <li>Use your validated Mind Map as your guide</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>AI-Assisted Writers:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Use the "Director" mindset</li>
+                            <li>Do NOT ask AI to "write the story"</li>
+                            <li>Use it to flesh out specific scenes based on your Mind Map</li>
+                            <li>Example prompt: "Based on this scene description, help me add sensory details about [specific element]"</li>
+                        </ul>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Draft Complete</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">Draft Checklist:
+
+STORY ELEMENTS INCLUDED:
+☐ All 5 nodes from Mind Map (Origin, Entanglement, Journey, Transformation, Resolution)
+☐ Character uses ancestral technology to solve problem
+☐ Solution reflects political strategy from Phase 3
+☐ Specific justice/repair is clear (not just magical peace)
+☐ Cultural details are specific and validated
+☐ Sensory details make world feel real
+
+TOOL PATH USED:
+☐ Analog (hand-written/typed without AI)
+☐ AI-Assisted (with Director approach)
+
+WORD COUNT/PAGE COUNT:
+
+SELF-ASSESSMENT:
+- Does this honor my ancestors?
+- Would they be proud to live in this world?
+- Is the justice work visible?</div>
+                            <textarea id="phase10Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase10')">Mark Phase 10 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase10')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 11 -->
+            <div class="phase" id="phase11">
+                <div class="phase-header" onclick="togglePhase('phase11')">
+                    <h2>Phase 11: The Artifact Menu - Distribution Mission</h2>
+                    <div class="phase-status">
+                        <span class="status-badge status-not-started" id="phase11Status">Not Started</span>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                </div>
+                <div class="phase-content">
+                    <div class="step">
+                        <h3>Mission Objective</h3>
+                        <p>Your Freedom Dream must leave the classroom and enter the world. Choose ONE artifact format and complete its Distribution Mission.</p>
+                    </div>
+
+                    <div class="step">
+                        <h3>Artifact Options</h3>
+                        <div class="resource-list">
+                            <h4 style="color: #f4a261; margin-bottom: 10px;">Option A: The "Future Anthology" (Printed Book)</h4>
+                            <p>Print 50 copies. Catalog one in school library; gift one to public library.</p>
+
+                            <h4 style="color: #f4a261; margin-top: 15px; margin-bottom: 10px;">Option B: The "Oral History" (Audiobook/Podcast)</h4>
+                            <p>Record your story. Create QR code "listening station" card. Place in relevant physical location.</p>
+
+                            <h4 style="color: #f4a261; margin-top: 15px; margin-bottom: 10px;">Option C: The "Keiki Book" (Children's Story)</h4>
+                            <p>Adapt for younger readers. Read to elementary students or younger family member. Document their response.</p>
+
+                            <h4 style="color: #f4a261; margin-top: 15px; margin-bottom: 10px;">Option D: The "Holo-Log" (Video Short)</h4>
+                            <p>Create video adaptation. Upload to school announcements or host viewing party for 3+ people. Record feedback.</p>
+
+                            <h4 style="color: #f4a261; margin-top: 15px; margin-bottom: 10px;">Option E: The "Backcast" Plaque (Strategic Action)</h4>
+                            <p>Create museum-style plaque explaining the "Great Turning Point of 2025." Invite community leader to tour it; explain your "First Step."</p>
+
+                            <h4 style="color: #f4a261; margin-top: 15px; margin-bottom: 10px;">Option F: Propose Your Own Mission</h4>
+                            <p>Design unique artifact (digital game, art installation, etc.). Must be approved by teacher before starting.</p>
+                        </div>
+                    </div>
+
+                    <div class="checkpoint">
+                        <h4>Checkpoint: Mission Accomplished</h4>
+                        <div class="notes-section">
+                            <div class="prompt-text">Distribution Mission Report:
+
+ARTIFACT CHOSEN:
+
+CREATION PROCESS:
+- Tools/materials used:
+- Time invested:
+- Challenges overcome:
+
+DISTRIBUTION COMPLETED:
+- Date:
+- Location/Platform:
+- Audience reached:
+
+EVIDENCE OF IMPACT:
+- Photos/documentation:
+- Feedback received:
+- Community response:
+
+REFLECTION:
+- How did it feel to share your Freedom Dream?
+- What surprised you?
+- What would you do differently?
+- How might this vision actually become real?</div>
+                            <textarea id="phase11Notes"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-complete" onclick="markPhaseComplete('phase11')">Mark Phase 11 Complete</button>
+                        <button class="btn-secondary" onclick="saveNotes('phase11')">Save Notes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CELEBRATION -->
+        <div class="celebration" id="celebrationSection" style="display: none;">
+            <h3>You Are A Co-Conspirator!</h3>
+            <p style="font-size: 1.2em; margin: 15px 0;">You have completed your Freedom Dream journey. You have imagined a world where your people don't just survive—they THRIVE.</p>
+            <p style="margin: 15px 0;">Your vision is now in the world. This is abolitionist praxis. This is the work.</p>
+            <p style="font-style: italic; margin-top: 20px; color: #f4a261;">"We must have the audacity to visualize a liberated world before we can build it." - Dr. Bettina Love</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Life Space Education | <a href="mailto:lifespaceeducation@gmail.com">lifespaceeducation@gmail.com</a></p>
+    </footer>
+
+    <!-- RESOURCE LIBRARY PORTAL -->
+    <div class="resource-portal">
+        <button class="portal-button" onclick="togglePortal()">SKILL LESSONS</button>
+    </div>
+
+    <div class="portal-panel" id="portalPanel">
+        <button class="close-portal" onclick="togglePortal()">×</button>
+        <h2 style="color: #e94560; margin-bottom: 20px;">Resource Library</h2>
+        <p style="margin-bottom: 20px;">Access all skill lessons anytime. These are wormholes to deeper learning.</p>
+
+        <div class="lesson-card" onclick="openLessonModal('lessonA')">
+            <h4>Lesson A: Student as Creative Director</h4>
+            <p>For AI users: Learn to be the Director, not the audience.</p>
+            <span class="lesson-status not-started" id="lessonAStatus">Not Started</span>
+        </div>
+
+        <div class="lesson-card" onclick="navigateToPhase('phase8')">
+            <h4>Lesson B: Mind Mapping</h4>
+            <p>Create narrative maps like a Navigator.</p>
+            <span class="lesson-status not-started" id="lessonBStatus">Not Started</span>
+        </div>
+
+        <div class="lesson-card" onclick="openLessonModal('lessonC')">
+            <h4>Lesson C: The Foundation</h4>
+            <p>Introduction to Afrofuturism and Indigenous Futurism.</p>
+            <span class="lesson-status not-started" id="lessonCStatus">Not Started</span>
+        </div>
+
+        <div class="lesson-card" onclick="openLessonModal('lessonD')">
+            <h4>Lesson D: The Science of Hōkūleʻa</h4>
+            <p>Reframe Indigenous technology as sophisticated science.</p>
+            <span class="lesson-status not-started" id="lessonDStatus">Not Started</span>
+        </div>
+
+        <div class="lesson-card" onclick="navigateToPhase('phase2')">
+            <h4>Lesson E: The Excavation</h4>
+            <p>Cultural research strategy for finding authentic roots.</p>
+            <span class="lesson-status not-started" id="lessonEStatus">Not Started</span>
+        </div>
+
+        <div class="lesson-card" onclick="navigateToPhase('phase7')">
+            <h4>Lesson F: The Socratic Flip</h4>
+            <p>Use AI to structure (not write) your story.</p>
+            <span class="lesson-status not-started" id="lessonFStatus">Not Started</span>
+        </div>
+
+        <div class="lesson-card" onclick="navigateToPhase('phase3')">
+            <h4>Lesson G: The Narrative Audit</h4>
+            <p>Deconstruct oppressive narratives and identify mechanisms.</p>
+            <span class="lesson-status not-started" id="lessonGStatus">Not Started</span>
+        </div>
+    </div>
+
+    <!-- MODAL FOR LESSON A -->
+    <div id="lessonAModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Lesson A: Student as Creative Director</h2>
+                <p style="color: #e94560; margin-top: 10px;"><strong>MANDATORY for Digital Path Users</strong></p>
+            </div>
+
+            <div class="lesson-part">
+                <h3>Part 1: The "Generic Test" (10 mins)</h3>
+                <p><strong>Understanding "Passive Output"</strong></p>
+                <p style="margin-top: 10px;">Passive Output = generic, stereotypical, low-effort results. This is what happens when you're NOT the Director.</p>
+                <div class="lesson-checkpoint">
+                    <p><strong>Example:</strong> A generic AI image of "A Hawaiian Warrior"</p>
+                    <p style="margin-top: 10px;"><strong>Questions to ask:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>What is wrong with this?</li>
+                        <li>What details are missing?</li>
+                        <li>Is this our culture, or a cartoon of it?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lesson-part">
+                <h3>Part 2: The Metaphor (5 mins)</h3>
+                <p><strong>"You are a Director with a $100 million budget"</strong></p>
+                <p style="margin-top: 10px;">You have an intern named 'AI' who is fast, but from the mainland and prone to stereotypes.</p>
+                <p style="margin-top: 10px;"><strong>Your job is NOT just to ask for things, but to be the Wielder.</strong></p>
+                <div class="lesson-checkpoint">
+                    <p>You cannot just say "Make me a cool Hawaiian hero." The intern will give you a stereotype.</p>
+                    <p style="margin-top: 10px;"><strong>You have to specify:</strong> the cape, the tattoo, the background, the lighting, the cultural details.</p>
+                </div>
+            </div>
+
+            <div class="lesson-part">
+                <h3>Part 3: The Specifics Game (15 mins)</h3>
+                <p><strong>Activity:</strong> Rewrite a prompt to be un-boring</p>
+                <div class="resource-list">
+                    <p style="margin-bottom: 10px;"><strong>Level 1 Prompt:</strong> "A futuristic boat." (Result: Generic)</p>
+                    <p style="margin-top: 10px;"><strong>Your Task:</strong> Add texture, material, lighting, and cultural origin.</p>
+                    <p style="margin-top: 10px;"><strong>Level 2 Prompt Example:</strong> "A double-hulled voyaging canoe made of bioluminescent koa wood, floating on a sea of stars, cinematic lighting."</p>
+                </div>
+                <div class="notes-section">
+                    <div class="prompt-text">Practice transforming generic prompts:
+
+Generic: 'A future city'
+Your Version:
+
+Generic: 'A powerful person'
+Your Version:
+
+Generic: 'Ancient technology'
+Your Version:</div>
+                    <textarea id="lessonAExercise"></textarea>
+                </div>
+            </div>
+
+            <div class="lesson-part">
+                <h3>Part 4: The Iteration Loop (10 mins)</h3>
+                <div class="lesson-checkpoint">
+                    <p><strong>THE RULE: The first result is NEVER the final result.</strong></p>
+                    <p style="margin-top: 10px;">To be a Wielder, you must refine the prompt at least 3 times based on what you see.</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>First try:</strong> Gets you 60% there</li>
+                        <li><strong>Second try:</strong> Add missing details</li>
+                        <li><strong>Third try:</strong> Polish and refine</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lesson-complete-checkbox">
+                <input type="checkbox" id="lessonACompleteCheck" onchange="completeLessonA()">
+                <label for="lessonACompleteCheck"><strong>I understand I am the Creative Director. AI suggests, but I decide.</strong></label>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-primary" id="lessonACompleteBtn" onclick="closeLessonAModal()" disabled>Complete Lesson A & Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR OTHER LESSONS -->
+    <div id="genericLessonModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalLessonTitle"></h2>
+            </div>
+            <div id="modalLessonContent"></div>
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="closeGenericModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let state = {
+            selectedPath: null,
+            selectedDiffPath: null,
+            completedPhases: [],
+            completedLessons: [],
+            notes: {},
+            lessonACompleted: false
+        };
+
+        // Load saved state
+        function loadState() {
+            const saved = localStorage.getItem('ancestralFuturesState');
+            if (saved) {
+                state = JSON.parse(saved);
+                updateUI();
+            }
+        }
+
+        // Save state
+        function saveState() {
+            localStorage.setItem('ancestralFuturesState', JSON.stringify(state));
+        }
+
+        // Navigate to phase (for portal lesson cards)
+        function navigateToPhase(phaseId) {
+            togglePortal(); // Close portal
+            const phase = document.getElementById(phaseId);
+            if (phase) {
+                phase.classList.add('expanded');
+                phase.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Select path
+        function selectPath(path) {
+            if (path === 'digital' && !state.lessonACompleted) {
+                document.getElementById('lessonAModal').style.display = 'block';
+                return;
+            }
+            
+            state.selectedPath = path;
+            document.getElementById('analogPath').classList.remove('selected');
+            document.getElementById('digitalPath').classList.remove('selected');
+            document.getElementById(path + 'Path').classList.add('selected');
+            
+            if (path === 'digital') {
+                const aiWarnings = document.querySelectorAll('#aiPromptWarning');
+                aiWarnings.forEach(el => el.style.display = 'block');
+            }
+            
+            saveState();
+        }
+
+        // Lesson A completion
+        function completeLessonA() {
+            const checkbox = document.getElementById('lessonACompleteCheck');
+            const btn = document.getElementById('lessonACompleteBtn');
+            
+            if (checkbox.checked) {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            } else {
+                btn.disabled = true;
+                btn.style.opacity = '0.5';
+            }
+        }
+
+        function closeLessonAModal() {
+            state.lessonACompleted = true;
+            state.completedLessons.push('lessonA');
+            document.getElementById('lessonAModal').style.display = 'none';
+            document.getElementById('lessonAStatus').textContent = 'Complete';
+            document.getElementById('lessonAStatus').className = 'lesson-status complete';
+            
+            selectPath('digital');
+            saveState();
+        }
+
+        // Select diff path
+        function selectDiffPath(path) {
+            state.selectedDiffPath = path;
+            document.querySelectorAll('.diff-path').forEach(el => el.classList.remove('selected'));
+            event.target.closest('.diff-path').classList.add('selected');
+            
+            if (path === 'pathB') {
+                document.getElementById('lessonEToggle').style.display = 'inline-block';
+            }
+            
+            saveState();
+        }
+
+        // Toggle embedded lesson
+        function toggleEmbeddedLesson(lessonId) {
+            const lesson = document.getElementById(lessonId);
+            if (lesson.style.display === 'none' || !lesson.style.display) {
+                lesson.style.display = 'block';
+            } else {
+                lesson.style.display = 'none';
+            }
+        }
+
+        // Mark lesson complete
+        function markLessonComplete(lessonId) {
+            if (!state.completedLessons.includes(lessonId)) {
+                state.completedLessons.push(lessonId);
+            }
+            
+            const statusBadge = document.getElementById(lessonId + 'Status');
+            if (statusBadge) {
+                statusBadge.textContent = 'Complete';
+                statusBadge.className = 'lesson-status complete';
+            }
+            
+            saveState();
+        }
+
+        // Toggle phase
+        function togglePhase(phaseId) {
+            const phase = document.getElementById(phaseId);
+            phase.classList.toggle('expanded');
+        }
+
+        // Mark phase complete
+        function markPhaseComplete(phaseId) {
+            if (!state.completedPhases.includes(phaseId)) {
+                state.completedPhases.push(phaseId);
+            }
+            
+            const statusBadge = document.getElementById(phaseId + 'Status');
+            statusBadge.textContent = 'Complete';
+            statusBadge.className = 'status-badge status-complete';
+            
+            updateProgress();
+            saveState();
+            
+            if (state.completedPhases.length === 11) {
+                document.getElementById('celebrationSection').style.display = 'block';
+                document.getElementById('celebrationSection').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Save notes
+        function saveNotes(phaseId) {
+            const textarea = document.getElementById(phaseId + 'Notes');
+            if (textarea) {
+                state.notes[phaseId] = textarea.value;
+                saveState();
+                
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Saved!';
+                btn.style.background = '#2ed573';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const total = 11;
+            const completed = state.completedPhases.length;
+            const percentage = Math.round((completed / total) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressFill').textContent = percentage + '%';
+            document.getElementById('completedPhases').textContent = completed;
+        }
+
+        // Toggle portal
+        function togglePortal() {
+            const panel = document.getElementById('portalPanel');
+            panel.classList.toggle('open');
+        }
+
+        // Open lesson modal
+        function openLessonModal(lessonId) {
+            if (lessonId === 'lessonA') {
+                document.getElementById('lessonAModal').style.display = 'block';
+                return;
+            }
+            
+            const modal = document.getElementById('genericLessonModal');
+            const title = document.getElementById('modalLessonTitle');
+            const content = document.getElementById('modalLessonContent');
+            
+            const lessons = {
+                'lessonC': {
+                    title: 'Lesson C: The Foundation',
+                    content: `
+                        <div class="lesson-part">
+                            <h3>Part 1: The Hook - Black Panther (10 mins)</h3>
+                            <p>Watch the "Entering Wakanda" clip.</p>
+                            <p style="margin-top: 10px;"><strong>Discussion:</strong> "This isn't just a cool city. What is MISSING from this picture that we usually see in history books?"</p>
+                            <p style="margin-top: 10px;"><strong>Answer:</strong> Colonization.</p>
+                        </div>
+                        <div class="lesson-part">
+                            <h3>Part 2: The Definition (10 mins)</h3>
+                            <p><strong>Afrofuturism:</strong> A vision where Africans were able to thrive without the oppression of colonizers. It's uninhibited Black genius and resource control.</p>
+                            <p style="margin-top: 15px;"><strong>Indigenous Futurism:</strong> Imagining Indigenous peoples in the future - not as 'vanished' or assimilated, but as sovereign, thriving, and technologically advanced.</p>
+                        </div>
+                        <div class="lesson-part">
+                            <h3>Part 3: The Bridge (10 mins)</h3>
+                            <p>Show Solomon Enos' work (Polyfantastica).</p>
+                            <p style="margin-top: 10px;"><strong>Discussion:</strong> "How does this look 'Hawaiian' but also 'Future'?"</p>
+                            <p style="margin-top: 10px;">Look for: Tapa patterns on space suits, lo'i in space, traditional designs merged with tech.</p>
+                        </div>
+                    `
+                },
+                'lessonD': {
+                    title: 'Lesson D: The Science of Hōkūleʻa',
+                    content: `
+                        <div class="lesson-part">
+                            <h3>Ancestral Technology as Sophisticated Science</h3>
+                            <p><strong>The Question:</strong> "Where is the GPS screen on Hōkūleʻa?"</p>
+                            <p style="margin-top: 10px;"><strong>Answer:</strong> There isn't one.</p>
+                        </div>
+                        <div class="lesson-part">
+                            <h3>The Comparison</h3>
+                            <p><strong>Modern Ships:</strong> Rely on External verification (GPS, radar)</p>
+                            <p style="margin-top: 10px;"><strong>Hōkūleʻa:</strong> Relies on Internal maps (The Navigator's mind)</p>
+                        </div>
+                        <div class="lesson-part">
+                            <h3>The Takeaway</h3>
+                            <p><strong>This is future-proof technology.</strong> It is resilient.</p>
+                            <p style="margin-top: 10px;">When we talk about Indigenous Futurism, we aren't just putting grass skirts on spaceships.</p>
+                            <p style="margin-top: 10px;"><strong>We are asking: What other ancestral technologies work better than machines?</strong></p>
+                        </div>
+                    `
+                }
+            };
+            
+            if (lessons[lessonId]) {
+                title.textContent = lessons[lessonId].title;
+                content.innerHTML = lessons[lessonId].content;
+                modal.style.display = 'block';
+            }
+        }
+
+        function closeGenericModal() {
+            document.getElementById('genericLessonModal').style.display = 'none';
+        }
+
+        // Update UI
+        function updateUI() {
+            if (state.selectedPath) {
+                document.getElementById(state.selectedPath + 'Path').classList.add('selected');
+                if (state.selectedPath === 'digital') {
+                    const aiWarnings = document.querySelectorAll('#aiPromptWarning');
+                    aiWarnings.forEach(el => el.style.display = 'block');
+                }
+            }
+            
+            state.completedPhases.forEach(phaseId => {
+                const statusBadge = document.getElementById(phaseId + 'Status');
+                if (statusBadge) {
+                    statusBadge.textContent = 'Complete';
+                    statusBadge.className = 'status-badge status-complete';
+                }
+            });
+            
+            state.completedLessons.forEach(lessonId => {
+                const statusBadge = document.getElementById(lessonId + 'Status');
+                if (statusBadge) {
+                    statusBadge.textContent = 'Complete';
+                    statusBadge.className = 'lesson-status complete';
+                }
+                
+                const checkbox = document.getElementById(lessonId + 'Complete');
+                if (checkbox) {
+                    checkbox.checked = true;
+                }
+            });
+            
+            Object.keys(state.notes).forEach(phaseId => {
+                const textarea = document.getElementById(phaseId + 'Notes');
+                if (textarea) {
+                    textarea.value = state.notes[phaseId];
+                }
+            });
+            
+            updateProgress();
+            
+            if (state.completedPhases.length === 11) {
+                document.getElementById('celebrationSection').style.display = 'block';
+            }
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            const lessonAModal = document.getElementById('lessonAModal');
+            const genericModal = document.getElementById('genericLessonModal');
+            
+            if (event.target == lessonAModal) {
+                if (state.lessonACompleted) {
+                    lessonAModal.style.display = 'none';
+                }
+            }
+            
+            if (event.target == genericModal) {
+                genericModal.style.display = 'none';
+            }
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+        });
+
+        // Auto-save
+        setInterval(() => {
+            document.querySelectorAll('textarea').forEach(textarea => {
+                const id = textarea.id;
+                if (id && id.includes('Notes')) {
+                    state.notes[id.replace('Notes', '')] = textarea.value;
+                }
+            });
+            saveState();
+        }, 30000);
+    </script>
+</body>
+</html>
